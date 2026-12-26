@@ -18,9 +18,7 @@
   <meta property="og:title" content="SmartPicks | Discover Products Worth Exploring">
   <meta property="og:description" content="Explore useful gadgets, everyday essentials, technology, home products and gift ideas.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <style>
     :root {
@@ -435,8 +433,23 @@
     }
 
     @media(max-width:650px) {
-      .nav { padding: 14px 0; }
-      .navlinks { gap: 12px; font-size: 12px; }
+      .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+        padding: 12px 0;
+      }
+      .nav .logo {
+        width: 100%;
+        text-align: center;
+      }
+      .navlinks {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 12px;
+      }
       .nav-cta { display: none; }
       .hero {
         grid-template-columns: 1fr;
@@ -457,7 +470,7 @@
   </style>
 </head>
 
-<body>
+<body id="top">
 
 <div class="topbar">
   Discover useful finds, everyday essentials and inspiring gift ideas
@@ -465,10 +478,10 @@
 
 <header>
   <div class="container nav">
-    <a href="#" class="logo">Smart<span>Picks.</span></a>
+    <a href="#top" class="logo" aria-label="SmartPicks home">Smart<span>Picks.</span></a>
 
     <nav class="navlinks" aria-label="Main navigation">
-      <a href="#">Home</a>
+      <a href="#top">Home</a>
       <a href="#categories">Categories</a>
       <a href="#products">Discover</a>
       <a href="#about">About</a>
@@ -612,7 +625,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#" class="logo">Smart<span>Picks.</span></a>
+        <a href="#top" class="logo" aria-label="SmartPicks home">Smart<span>Picks.</span></a>
         <p>
           Discover useful products, modern gadgets,
           everyday essentials and gift inspiration.
@@ -923,7 +936,9 @@
     );
 
     url.searchParams.set("k", productName);
-    url.searchParams.set("tag", AMAZON_TAG);
+    if (AMAZON_TAG && AMAZON_TAG !== "YOURTAG-20") {
+      url.searchParams.set("tag", AMAZON_TAG);
+    }
 
     return url.toString();
   }

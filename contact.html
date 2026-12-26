@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | SmartPicks</title>
+  <meta name="description" content="Contact information for SmartPicks.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b55e7'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { --ink:#172033; --muted:#697386; --primary:#5b55e7; --line:#e9ebf2; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:Arial,sans-serif; line-height:1.7; background:#f7f8fc; }
+    header, main, footer { width:min(800px,calc(100% - 36px)); margin:auto; }
+    header { padding:28px 0 18px; }
+    header a { color:var(--primary); font-weight:800; text-decoration:none; }
+    main { background:white; border:1px solid var(--line); border-radius:18px; padding:32px; margin-bottom:32px; }
+    h1 { margin-top:0; }
+    .notice { border-left:4px solid var(--primary); background:#f2f1ff; padding:16px 18px; border-radius:8px; }
+    footer { color:var(--muted); font-size:13px; padding-bottom:30px; }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">← SmartPicks</a></header>
+  <main>
+    <h1>Contact Us</h1>
+    <p class="notice">No public email address or contact service is currently configured. Before publishing this page, add the site owner's verified email address or connect a form service.</p>
+  </main>
+  <footer>© <span id="year"></span> SmartPicks</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
