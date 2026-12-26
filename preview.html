@@ -982,16 +982,27 @@
 
     grid.innerHTML = matching.map(product => `
       <article class="product">
-        <div class="product-image" aria-hidden="true">
-          ${product.icon}
-        </div>
+        <a
+          href="${product.url || amazonLink(product.name)}"
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          aria-label="Explore ${product.name} on Amazon">
+          <div class="product-image" aria-hidden="true">
+            ${product.icon}
+          </div>
+        </a>
 
         <div class="product-info">
           <span class="product-category">
             ${product.category}
           </span>
 
-          <h3>${product.name}</h3>
+          <h3>
+            <a
+              href="${product.url || amazonLink(product.name)}"
+              target="_blank"
+              rel="sponsored nofollow noopener">${product.name}</a>
+          </h3>
 
           <p>${product.description}</p>
 
