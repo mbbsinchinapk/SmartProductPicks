@@ -29,18 +29,41 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "SmartPicks",
-    "url": "https://mbbsinchinapk.github.io/SmartProductPicks/",
-    "description": "A product discovery destination for useful gadgets, everyday essentials and gift ideas.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SmartPicks",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://mbbsinchinapk.github.io/SmartProductPicks/favicon.svg"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mbbsinchinapk.github.io/SmartProductPicks/#organization",
+        "name": "SmartPicks",
+        "url": "https://mbbsinchinapk.github.io/SmartProductPicks/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mbbsinchinapk.github.io/SmartProductPicks/favicon.svg"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mbbsinchinapk.github.io/SmartProductPicks/#website",
+        "url": "https://mbbsinchinapk.github.io/SmartProductPicks/",
+        "name": "SmartPicks",
+        "description": "A product discovery destination for useful gadgets, everyday essentials and gift ideas.",
+        "publisher": {
+          "@id": "https://mbbsinchinapk.github.io/SmartProductPicks/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://mbbsinchinapk.github.io/SmartProductPicks/#webpage",
+        "url": "https://mbbsinchinapk.github.io/SmartProductPicks/",
+        "name": "SmartPicks | Useful Gadgets, Everyday Essentials & Gift Ideas",
+        "description": "Discover useful electronics, smart home gadgets, kitchen essentials, fitness gear, travel accessories and thoughtful gift ideas at SmartPicks.",
+        "isPartOf": {
+          "@id": "https://mbbsinchinapk.github.io/SmartProductPicks/#website"
+        },
+        "about": {
+          "@id": "https://mbbsinchinapk.github.io/SmartProductPicks/#organization"
+        }
       }
-    }
+    ]
   }
   </script>
 
