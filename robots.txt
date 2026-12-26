@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mbbsinchinapk.github.io/SmartProductPicks/sitemap.xml
