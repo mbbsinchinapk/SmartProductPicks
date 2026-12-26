@@ -663,8 +663,7 @@
 </footer>
 
 <script>
-  // Replace this with your real Amazon Associates tracking ID.
-  const AMAZON_TAG = "YOURTAG-20";
+  const AMAZON_TAG = "tahatradez-20";
 
   const MARKETPLACE = "www.amazon.com";
 
@@ -948,10 +947,21 @@
   const filters = document.getElementById("filters");
   const search = document.getElementById("search");
 
-  // Products with a supplied direct URL open that URL.
-  // Products without a URL do not get sent to Amazon search results.
+  // Products with a supplied Amazon URL get the Associates tracking tag.
   function amazonLink(product) {
-    return product.url || "";
+    if (!product.url) return "";
+
+    const url = new URL(product.url);
+    const isAmazonLink =
+      url.hostname === "a.co" ||
+      url.hostname === "amazon.com" ||
+      url.hostname.endsWith(".amazon.com");
+
+    if (isAmazonLink) {
+      url.searchParams.set("tag", AMAZON_TAG);
+    }
+
+    return url.toString();
   }
 
   function drawFilters() {

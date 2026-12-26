@@ -661,10 +661,7 @@
 </footer>
 
 <script>
-  // IMPORTANT:
-  // Replace this with your real Amazon Associates tracking ID.
-  // Example format: yourname-20
-  const AMAZON_TAG = "YOURTAG-20";
+  const AMAZON_TAG = "tahatradez-20";
 
   // Change the marketplace domain if your Associates account
   // uses a different Amazon marketplace.
@@ -935,7 +932,19 @@
     );
 
     url.searchParams.set("k", productName);
-    if (AMAZON_TAG && AMAZON_TAG !== "YOURTAG-20") {
+    url.searchParams.set("tag", AMAZON_TAG);
+
+    return url.toString();
+  }
+
+  function amazonProductUrl(productUrl) {
+    const url = new URL(productUrl);
+    const isAmazonLink =
+      url.hostname === "a.co" ||
+      url.hostname === "amazon.com" ||
+      url.hostname.endsWith(".amazon.com");
+
+    if (isAmazonLink) {
       url.searchParams.set("tag", AMAZON_TAG);
     }
 
@@ -978,10 +987,15 @@
       return;
     }
 
-    grid.innerHTML = matching.map(product => `
+    grid.innerHTML = matching.map(product => {
+      const productUrl = product.url
+        ? amazonProductUrl(product.url)
+        : amazonLink(product.name);
+
+      return `
       <article class="product">
         <a
-          href="${product.url || amazonLink(product.name)}"
+          href="${productUrl}"
           target="_blank"
           rel="sponsored nofollow noopener"
           aria-label="Explore ${product.name} on Amazon">
@@ -997,7 +1011,7 @@
 
           <h3>
             <a
-              href="${product.url || amazonLink(product.name)}"
+              href="${productUrl}"
               target="_blank"
               rel="sponsored nofollow noopener">${product.name}</a>
           </h3>
@@ -1006,14 +1020,15 @@
 
           <a
             class="shop-btn"
-            href="${product.url || amazonLink(product.name)}"
+            href="${productUrl}"
             target="_blank"
             rel="sponsored nofollow noopener">
             Explore on Amazon →
           </a>
         </div>
       </article>
-    `).join("");
+      `;
+    }).join("");
   }
 
   filters.addEventListener("click", event => {
