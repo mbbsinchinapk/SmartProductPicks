@@ -722,6 +722,7 @@
       name: "Robot Vacuum Cleaner",
       category: "Smart Home",
       icon: "🤖",
+      url: "https://a.co/d/0gtwSBPF",
       description: "Explore automated cleaning options for everyday home care."
     },
     {
@@ -996,7 +997,7 @@
 
           <a
             class="shop-btn"
-            href="${amazonLink(product.name)}"
+            href="${product.url || amazonLink(product.name)}"
             target="_blank"
             rel="sponsored nofollow noopener">
             Explore on Amazon →
